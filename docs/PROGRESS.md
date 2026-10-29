@@ -482,3 +482,5 @@ Validation: required scripts/Verify.ps1 attempted and blocked at tool restore be
 User authorized uploading this workspace to https://github.com/guitar15/GarageX_V1.git. No existing local Git repository; remote refs were empty on inspection. Prepared an initial source snapshot, excluding .local credentials/data, environment overrides, IDE state, dependencies/build outputs, generated screenshots/test logs, output folders and the redundant prompts.zip archive. Existing source assets and example fixtures remain part of the source tree. No deployment or production-readiness claim.
 
 Required powershell -NoProfile -File scripts/Verify.ps1 was attempted: blocked at dotnet tool restore because pinned SDK 10.0.401 is not installed. No tests passed as part of this upload-only task; full pinned-SDK/database/browser gates remain open.
+
+Upload result: git push -u origin main succeeded for initial source commit 8d61820 (293 files). Remote branch main created and upstream configured. Ignored local data/build outputs were not included.
