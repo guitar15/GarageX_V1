@@ -1,0 +1,6 @@
+[
+  {"code":"DEMO-SVC-CHECK","name":"[ตัวอย่าง] ตรวจเช็กสภาพรถ","description":"ข้อมูลสมมติสำหรับลองทะเบียนบริการ","unitCode":"VISIT","standardHours":"0.5","enabled":true,"version":0,"reason":"ตัวอย่างสำหรับ local development"},
+  {"code":"DEMO-SVC-OIL","name":"[ตัวอย่าง] ค่าแรงเปลี่ยนน้ำมันเครื่อง","description":"ตัวอย่างค่าแรง ไม่รวมอะไหล่หรือภาษี","unitCode":"JOB","standardHours":"1","enabled":true,"version":0,"reason":"ตัวอย่างสำหรับ local development"},
+  {"code":"DEMO-SVC-LABOR","name":"[ตัวอย่าง] ค่าแรงรายชั่วโมง","description":"ยังไม่กำหนดชั่วโมงมาตรฐาน ไม่ใช่เวลาทำงานจริง","unitCode":"HOUR","standardHours":null,"enabled":true,"version":0,"reason":"ตัวอย่างสำหรับ local development"},
+  {"code":"DEMO-SVC-BRAKE","name":"[ตัวอย่าง] งานเบรกที่ปิดใช้","description":"ตัวอย่างการปิดบริการโดยรักษาประวัติ","unitCode":"JOB","standardHours":"2","enabled":false,"version":0,"reason":"ตัวอย่างสำหรับ local development"}
+]

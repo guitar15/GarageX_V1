@@ -1,0 +1,63 @@
+{
+  "purpose":"Illustrative journal and reconciliation fixtures only; no general ledger posting or period closure",
+  "status":"DemoDraft",
+  "productionApproved":false,
+  "sourceFixture":"billing-payment-tax.demo.json",
+  "scope":{"companyCode":"COMPANY-DEMO","branchCode":"BRANCH-DEMO","currency":"THB"},
+  "assumptions":[
+    "Service-only example with no inventory, WIP, purchase payable, payroll or cost of sales",
+    "For this fixture only, service revenue and arbitrary test tax are recognized with the bill",
+    "Receipt recognition and receivable allocation are separate events",
+    "All account codes, mappings, approvers and reconciliation evidence are fictional",
+    "The 10 percent tax in the source fixture is an arbitrary test value, not a legal tax rate"
+  ],
+  "accounts":[
+    {"code":"DEMO-CASH","name":"เงินรับตัวอย่าง","type":"Asset"},
+    {"code":"DEMO-AR","name":"ลูกหนี้ตัวอย่าง","type":"Asset"},
+    {"code":"DEMO-UNALLOCATED","name":"เงินรับที่ยังไม่จัดสรรตัวอย่าง","type":"Liability"},
+    {"code":"DEMO-TAX","name":"ภาษีสมมติจาก fixture","type":"Liability"},
+    {"code":"DEMO-REVENUE","name":"รายได้บริการตัวอย่าง","type":"Revenue"}
+  ],
+  "journals":[
+    {"id":"JV-DEMO-001","sourceId":"BILL-DEMO-001","sourceRevision":1,"lines":[{"account":"DEMO-AR","debit":"1100.00","credit":"0.00"},{"account":"DEMO-REVENUE","debit":"0.00","credit":"1000.00"},{"account":"DEMO-TAX","debit":"0.00","credit":"100.00"}]},
+    {"id":"JV-DEMO-002","sourceId":"PAY-DEMO-001","sourceRevision":1,"lines":[{"account":"DEMO-CASH","debit":"400.00","credit":"0.00"},{"account":"DEMO-UNALLOCATED","debit":"0.00","credit":"400.00"}]},
+    {"id":"JV-DEMO-003","sourceId":"ALLOC-DEMO-001","sourceRevision":1,"lines":[{"account":"DEMO-UNALLOCATED","debit":"400.00","credit":"0.00"},{"account":"DEMO-AR","debit":"0.00","credit":"400.00"}]},
+    {"id":"JV-DEMO-004","sourceId":"PAY-DEMO-002","sourceRevision":1,"lines":[{"account":"DEMO-CASH","debit":"300.00","credit":"0.00"},{"account":"DEMO-UNALLOCATED","debit":"0.00","credit":"300.00"}]},
+    {"id":"JV-DEMO-005","sourceId":"ALLOC-DEMO-002","sourceRevision":1,"lines":[{"account":"DEMO-UNALLOCATED","debit":"300.00","credit":"0.00"},{"account":"DEMO-AR","debit":"0.00","credit":"300.00"}]},
+    {"id":"JV-DEMO-006","sourceId":"CN-DEMO-001","sourceRevision":1,"lines":[{"account":"DEMO-REVENUE","debit":"200.00","credit":"0.00"},{"account":"DEMO-TAX","debit":"20.00","credit":"0.00"},{"account":"DEMO-AR","debit":"0.00","credit":"220.00"}]},
+    {"id":"JV-DEMO-007","sourceId":"PAY-DEMO-003","sourceRevision":1,"lines":[{"account":"DEMO-CASH","debit":"300.00","credit":"0.00"},{"account":"DEMO-UNALLOCATED","debit":"0.00","credit":"300.00"}]},
+    {"id":"JV-DEMO-008","sourceId":"ALLOC-DEMO-003","sourceRevision":1,"lines":[{"account":"DEMO-UNALLOCATED","debit":"180.00","credit":"0.00"},{"account":"DEMO-AR","debit":"0.00","credit":"180.00"}]},
+    {"id":"JV-DEMO-009","sourceId":"REFUND-RESULT-DEMO-001","sourceRevision":1,"lines":[{"account":"DEMO-UNALLOCATED","debit":"120.00","credit":"0.00"},{"account":"DEMO-CASH","debit":"0.00","credit":"120.00"}]}
+  ],
+  "nonPostingSources":[{"sourceId":"REFUND-REQUEST-DEMO-001","reason":"Reserve refundable funds only; no confirmed cash payout yet"}],
+  "expectedTrialBalance":[
+    {"account":"DEMO-CASH","debit":"880.00","credit":"0.00"},
+    {"account":"DEMO-AR","debit":"0.00","credit":"0.00"},
+    {"account":"DEMO-UNALLOCATED","debit":"0.00","credit":"0.00"},
+    {"account":"DEMO-TAX","debit":"0.00","credit":"80.00"},
+    {"account":"DEMO-REVENUE","debit":"0.00","credit":"800.00"}
+  ],
+  "reconciliation":{
+    "evidenceIsSynthetic":true,
+    "openingCash":"0.00",
+    "verifiedReceipts":"1000.00",
+    "confirmedRefunds":"120.00",
+    "syntheticClosingCashEvidence":"880.00",
+    "expectedCashDifference":"0.00",
+    "expectedReceivable":"0.00",
+    "expectedUnallocated":"0.00",
+    "expectedTaxControl":"80.00"
+  },
+  "periodCloseExample":{
+    "period":"2026-10",
+    "from":"2026-10-01",
+    "through":"2026-10-31",
+    "exampleReviewAt":"2026-11-01T09:00:00+07:00",
+    "preparer":"ACCOUNTANT-DEMO",
+    "approver":"ACCOUNTING-MANAGER-DEMO",
+    "executed":false,
+    "requiredChecks":["All eligible source events posted exactly once or documented as non-posting","Every journal balanced","Subsidiary balances agree with control accounts","Cash evidence reconciled with explained differences","No unresolved Pending/Unknown settlements requiring resolution","Required adjustments approved and posted","Distinct authorized preparer and approver"],
+    "afterApprovedClose":"Reject ordinary backdated posting or edits; corrections/reopening require separately authorized owner workflow",
+    "note":"This is a future review scenario, not a claim that October is closed. Receivables and liabilities need not all be zero to close a period. Year-end income closing entries are outside this example."
+  }
+}

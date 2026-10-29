@@ -1,0 +1,20 @@
+{
+  "description": "Fictional local directory example. Resolve references by code within the local company; no account or payroll authority.",
+  "path": "/api/hr/masters/employees",
+  "input": {
+    "code": "DEMO-EMP-001",
+    "name": "[ตัวอย่าง] พนักงานฝ่ายบริการ",
+    "version": 0,
+    "userId": null,
+    "supervisorId": null,
+    "employeeStartDate": "2026-10-01",
+    "employmentType": "Monthly",
+    "phone": "",
+    "email": ""
+  },
+  "references": {
+    "departmentId": "DEMO-MD-DEPARTMENTS",
+    "positionId": "DEMO-MD-POSITIONS",
+    "primaryBranchId": "HQ"
+  }
+}

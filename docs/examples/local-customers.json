@@ -1,0 +1,7 @@
+[
+  { "code":"DEMO-CUST-001", "customerType":"Individual", "name":"[ตัวอย่าง] ลูกค้าบุคคล หนึ่ง", "legalName":"", "phone":"", "email":"customer1@example.invalid", "active":true, "version":0 },
+  { "code":"DEMO-CUST-002", "customerType":"Individual", "name":"[ตัวอย่าง] ลูกค้าบุคคล สอง", "legalName":"", "phone":"", "email":"customer2@example.invalid", "active":true, "version":0 },
+  { "code":"DEMO-CUST-003", "customerType":"Organization", "name":"[ตัวอย่าง] กิจการรถบริการ", "legalName":"บริษัทตัวอย่างเพื่อทดสอบเท่านั้น จำกัด", "phone":"", "email":"fleet@example.invalid", "active":true, "version":0 },
+  { "code":"DEMO-CUST-004", "customerType":"Organization", "name":"[ตัวอย่าง] กิจการใช้ผู้ติดต่อร่วม", "legalName":"บริษัทสมมติสำหรับทดสอบข้อมูลซ้ำ จำกัด", "phone":"", "email":"fleet@example.invalid", "active":true, "version":0 },
+  { "code":"DEMO-CUST-005", "customerType":"Individual", "name":"[ตัวอย่าง] ลูกค้าที่ปิดใช้งาน", "legalName":"", "phone":"", "email":"inactive@example.invalid", "active":false, "version":0 }
+]

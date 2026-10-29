@@ -1,0 +1,9 @@
+# Login visual assets
+
+Background: [garage-login.png](../frontend/garagex-web/public/images/garage-login.png). Created with the built-in image_gen tool (not CLI), using the user-provided Login screenshot as composition/mood reference. The photograph contains no UI; interface and wordmark are HTML/CSS/SVG. Saved project path: frontend/garagex-web/public/images/garage-login.png.
+
+Final generation prompt:
+
+> Use case: photorealistic-natural. Asset: background photograph for the GarageX login website. Create a high-quality wide landscape 3:2 photograph closely inspired by the garage scene in the supplied reference, but ONLY the photographic background, absolutely no UI, no text, no logos, no letters, no watermark, no white panel. Modern professional automotive repair workshop with steel roof beams, dark navy vehicle lifts, a silver generic sports sedan raised on a lift in the middle-left, an adult mechanic in navy workwear seen from behind working near the front wheel, tool carts and another bay deeper right, realistic workshop windows and natural daylight. Sophisticated cool navy blue photographic color grade, detailed realistic materials, not illustration. The top 35% is dark ceiling with calm negative space for later HTML typography. Mechanic and silver car occupy middle/lower left, leaving architectural details at right. Full bleed photograph edge to edge. Reference image provides composition/mood only, do not render any of its interface or typography.
+
+Fonts: Noto Sans Thai weights 400/500/600/700 are self-hosted in frontend/garagex-web/public/fonts. Downloaded from Google Fonts CSS (https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap) and its fonts.gstatic.com resources. License copied from https://raw.githubusercontent.com/google/fonts/main/ofl/notosansthai/OFL.txt to public/fonts/OFL-NotoSansThai.txt. No runtime request to an external font service is required.

@@ -1,0 +1,19 @@
+{
+  "checkpoint": "directory-local-2026-10-12",
+  "productionReady": false,
+  "files": [
+    {
+      "path": ".local/publish/GarageX.Api.dll",
+      "sha256": "14B3271BE762B40A4A5A14991148442C2D572D5D8F71F8CC770767C379E00BD7"
+    },
+    {
+      "path": ".local/publish/wwwroot/index.html",
+      "sha256": "2BECE9B34FA8BBECAB74372DA29A89589E324F9E97D10528E47E1D0160E3F538"
+    },
+    {
+      "path": ".local/publish/wwwroot/assets/index-CNfIFbnp.js",
+      "sha256": "5C067F49388E08940FE6308D1325785963C7953225D3D096732675320942CEEA"
+    }
+  ],
+  "tests": 16
+}

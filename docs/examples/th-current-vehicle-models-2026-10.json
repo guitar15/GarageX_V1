@@ -1,0 +1,196 @@
+{
+  "catalogId": "TH-NEW-LIGHT-VEHICLES-2026-10-20",
+  "market": "TH",
+  "scope": "Model lines shown in Thailand manufacturer/distributor catalogues for passenger vehicles and light pickups; trims excluded",
+  "asOf": "2026-10-20",
+  "completeness": "Partial verified snapshot; not a complete national register and dealer stock was not checked",
+  "sources": {
+    "Toyota": "https://www.toyota.co.th/grade",
+    "Honda": "https://www.honda.co.th/models",
+    "Isuzu": "https://www.isuzu-tis.com/",
+    "Nissan": "https://www.nissan.co.th/vehicles/all-models.html",
+    "Mitsubishi": "https://www.mitsubishi-motors.co.th/th/cars",
+    "Mazda": "https://prod.mazda.co.th/th",
+    "Ford": "https://www.ford.co.th/buying/price-list/",
+    "MG": "https://www.mgcars.com/th",
+    "BYD": "https://www.byd.com/en-th",
+    "CHANGAN": "https://www.changan.co.th/th/",
+    "AVATR": "https://www.avatr.co.th/",
+    "GEELY": "https://www.geely.com/en/news/2025/geely-ex2-thailand-debut",
+    "GWM": "https://www.gwm.co.th/th/models"
+  },
+  "brands": [
+    {
+      "code": "TOYOTA",
+      "name": "Toyota",
+      "source": "Toyota",
+      "models": [
+        "Yaris",
+        "Yaris Ativ",
+        "Yaris Cross",
+        "Corolla Altis",
+        "Corolla Cross",
+        "Camry",
+        "Hilux Travo",
+        "Hilux Champ",
+        "Fortuner",
+        "Innova Zenix",
+        "Alphard",
+        "Vellfire",
+        "Majesty",
+        "Commuter",
+        "Hiace",
+        "Land Cruiser FJ"
+      ]
+    },
+    {
+      "code": "HONDA",
+      "name": "Honda",
+      "source": "Honda",
+      "models": [
+        "City",
+        "City Hatchback",
+        "Civic",
+        "Accord",
+        "HR-V",
+        "CR-V",
+        "BR-V",
+        "e:N1",
+        "e:N2",
+        "STEP WGN e:HEV",
+        "Civic Type R"
+      ]
+    },
+    {
+      "code": "ISUZU",
+      "name": "Isuzu",
+      "source": "Isuzu",
+      "models": [
+        "D-MAX",
+        "MU-X"
+      ]
+    },
+    {
+      "code": "NISSAN",
+      "name": "Nissan",
+      "source": "Nissan",
+      "models": [
+        "Almera",
+        "Kicks e-POWER",
+        "X-Trail e-POWER",
+        "Serena e-POWER",
+        "Serena",
+        "Navara",
+        "Terra"
+      ]
+    },
+    {
+      "code": "MITSUBISHI",
+      "name": "Mitsubishi",
+      "source": "Mitsubishi",
+      "models": [
+        "Attrage",
+        "Mirage",
+        "Xforce HEV",
+        "Xpander HEV",
+        "Xpander Cross HEV",
+        "Triton",
+        "Pajero Sport"
+      ]
+    },
+    {
+      "code": "MAZDA",
+      "name": "Mazda",
+      "source": "Mazda",
+      "models": [
+        "Mazda2",
+        "Mazda3",
+        "CX-3",
+        "CX-30",
+        "CX-5",
+        "CX-8",
+        "BT-50",
+        "Mazda6 20th Anniversary Edition",
+        "Mazda6e",
+        "CX-6e"
+      ]
+    },
+    {
+      "code": "FORD",
+      "name": "Ford",
+      "source": "Ford",
+      "models": [
+        "Ranger",
+        "Everest"
+      ]
+    },
+    {
+      "code": "MG",
+      "name": "MG",
+      "source": "MG",
+      "models": [
+        "MG URBAN",
+        "MG IM5",
+        "MG IM6",
+        "MG4 ELECTRIC",
+        "MG S5 EV PLUS",
+        "MG ZS EV",
+        "MG EP Plus",
+        "MG ES",
+        "MG MAXUS 7",
+        "MG MAXUS 9",
+        "MG CYBERSTER",
+        "MG3 HYBRID+"
+      ]
+    },
+    {
+      "code": "BYD",
+      "name": "BYD",
+      "source": "BYD",
+      "models": [
+        "DOLPHIN",
+        "ATTO 3",
+        "SEALION 6 DM-i"
+      ]
+    },
+    {
+      "code": "CHANGAN",
+      "name": "CHANGAN",
+      "source": "CHANGAN",
+      "models": [
+        "LUMIN",
+        "DEEPAL S05",
+        "DEEPAL S07",
+        "DEEPAL E07",
+        "DEEPAL HUNTER K50",
+        "NEVO Q05"
+      ]
+    },
+    {
+      "code": "AVATR",
+      "name": "AVATR",
+      "source": "AVATR",
+      "models": [
+        "AVATR 07",
+        "AVATR 11"
+      ]
+    },
+    {
+      "code": "GEELY",
+      "name": "GEELY",
+      "source": "GEELY",
+      "models": [
+        "EX2",
+        "EX5"
+      ]
+    },
+    {
+      "code": "GWM",
+      "name": "GWM",
+      "source": "GWM",
+      "models": [
+        "ORA 5 EV"
+      ]
+    }
+  ]
+}

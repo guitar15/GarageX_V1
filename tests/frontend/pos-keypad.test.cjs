@@ -1,0 +1,25 @@
+// File role: Synthetic POS cart, tender, return and refund assertions.
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const {stripTypeScriptTypes}=require('node:module');
+const src=fs.readFileSync('frontend/garagex-web/src/pos-keypad.ts','utf8');
+const context={exports:{},Intl,Number,String,Math,Record:Object};
+vm.runInNewContext(stripTypeScriptTypes(src).replace(/export /g,'' )+'\nObject.assign(exports,{resetPos,posAction,posContent,posPrintControls,posPrintPreview});',context);
+const {resetPos,posAction,posContent,posPrintControls,posPrintPreview}=context.exports,esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+resetPos();let html=posContent('th',esc);assert.match(html,/ST-001/);assert.match(html,/ไม่บันทึก API/);assert.doesNotMatch(html,/fetch\s*\(|localStorage/);
+assert.equal(posPrintControls('th'),'');assert.throws(()=>posPrintPreview('receipt','th',esc),/POS_SALE_REQUIRED/);
+for(let i=0;i<5;i++)posAction('add','BR-001');posAction('add','BR-001');assert.match(posContent('en',esc),/Quantity exceeds sample stock/);
+resetPos();
+posAction('add','ST-001');posAction('add','BR-001');posAction('checkout','','16.99');
+assert.doesNotMatch(posContent('en',esc),/Sample sale DEMO-/);
+posAction('checkout','','2000.00');html=posContent('en',esc);assert.match(html,/DEMO-001/);assert.match(html,/Change/);assert.match(html,/Sample on-hand 4/);
+assert.match(posPrintControls('en'),/Print sample bill/);assert.match(posPrintControls('en'),/Print sample receipt/);
+assert.match(posPrintPreview('bill','en',esc),/Sample sale bill/);
+let receipt=posPrintPreview('receipt','en',esc);assert.match(receipt,/SAMPLE ONLY/);assert.match(receipt,/2,000.00 THB/);assert.match(receipt,/1,700.00 THB/);assert.doesNotMatch(receipt,/tax invoice number/i);
+posAction('inspect-return','BR-001','1');html=posContent('en',esc);assert.match(html,/quarantined/i);assert.match(html,/1,250\.00 THB/);assert.match(html,/confirmation is separate/i);
+posAction('inspect-return','ST-001','1');assert.match(posContent('en',esc),/Resolve the pending refund/);
+posAction('confirm-refund');html=posContent('en',esc);assert.match(html,/Refunded/);assert.doesNotMatch(html,/Confirm sample refund/);
+receipt=posPrintPreview('receipt','en',esc);assert.match(receipt,/1,250.00 THB/);
+posAction('inspect-return','BR-001','1');assert.match(posContent('en',esc),/Return quantity exceeds sold amount/);
+posAction('confirm-refund');assert.match(posContent('en',esc),/No pending refund/);
+resetPos();assert.match(posContent('th',esc),/ยังไม่มีสินค้า/);assert.match(posContent('en',esc),/POS keyboard · Sample data/);
+console.log('POS keypad simulator passed: scoped sample cart, stock limit, exact cash/change, return cap, quarantine and one-time refund.');

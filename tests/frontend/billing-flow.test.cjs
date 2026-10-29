@@ -1,0 +1,25 @@
+// File role: Financial-readiness rendering and closed-mutation assertions.
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const {stripTypeScriptTypes}=require('node:module');
+const src=fs.readFileSync('frontend/garagex-web/src/billing-flow.ts','utf8');
+const context={exports:{}};
+vm.runInNewContext(stripTypeScriptTypes(src).replace(/export /g,'')+'\nObject.assign(exports,{render:billingFlowContent,print:billingPrintPreview});',context);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const data={total:1,flow:[{code:'PAYMENT',owner:'Billing',blockers:['PAYMENT_IDEMPOTENCY_NOT_IMPLEMENTED']}],items:[{workOrderId:'wo-1',workOrderCode:'WO-1',customerName:'<script>alert(1)</script>',estimateRevision:2,currency:'THB',proposedNetAmount:'100.0000',blockers:['TAX_POLICY_NOT_PUBLISHED']}]};
+const th=context.exports.render(data,'th',esc,false);
+const en=context.exports.render(data,'en',esc,false);
+assert.match(th,/ยังไม่มีการกันรับเงินซ้ำ/);
+assert.match(en,/Payment replay protection not implemented/);
+assert.match(en,/Proposed amount/);
+assert.match(en,/&lt;script&gt;/);
+assert.doesNotMatch(en,/<script>|data-(?:issue|pay|refund)=/);
+assert.match(en,/data-billing-print="wo-1"/);
+const print=context.exports.print(data.items[0],'en',esc);
+assert.match(print,/SAMPLE ONLY · Not an invoice, receipt or tax invoice/);
+assert.match(print,/100.0000 THB/);
+assert.match(print,/&lt;script&gt;/);
+assert.doesNotMatch(print,/<script>/);
+assert.throws(()=>context.exports.print({...data.items[0],proposedNetAmount:null},'th',esc),/PROPOSED_AMOUNT_MISSING/);
+console.log('Financial flow readiness rendering passed: bilingual blockers, proposed-only status and escaped customer name.');

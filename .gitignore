@@ -1,0 +1,24 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/TestResults/
+.local/
+.env
+.env.*
+!.env.example
+**/appsettings.Local.json
+*.user
+*.suo
+.playwright-cli/
+src/GarageX.Api/wwwroot/*
+!src/GarageX.Api/wwwroot/.gitkeep
+
+# Machine state and generated/local artifacts
+.vs/
+output/
+outputs/
+prompts.zip
+docs/evidence/**/*.trx
+docs/evidence/**/*.png
+docs/evidence/**/*.txt

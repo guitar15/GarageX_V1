@@ -1,0 +1,50 @@
+# Master Data expansion — local implementation (2026-10-13)
+
+Authorization: user explicitly requested all rows of the Master Data coverage table. Scope is typed owner Master Data screens/APIs, not transactions in every roadmap module. Preserve existing company/users/customers and financial drafts; complete Service Catalog QA. Add contacts/vehicle brands-models, Inventory item/unit/conversion/warehouse/bin, suppliers/terms, HR organization/scheduling/policy masters, payment channels, loyalty tiers, custom roles/permissions, menu management, CMS content/promotions, accounting periods/mappings. Unknown financial/HR/loyalty rates and actual business approvers remain draft proposals. No automatic production activation, financial posting, stock movement, payroll or POS engine is authorized by a master form.
+
+Implementation surfaces: typed concrete entities/input contracts in owner modules; scoped FKs, owner validators, references/archive guards, audit/versioning; existing DraftEndpoints reused only for draft semantics; authenticated custom permission enforcement and protected navigation; frontend typed registry/reference pickers/forms/TH-EN; migrations, meaningful integration tests, synthetic examples and browser QA. No universal JSON/table editor.
+
+Acceptance: every requested master has a reachable authorized screen and API; related records cannot cross company/branch; archived references cannot be newly selected; codes and important identity fields cannot be silently changed; concurrency/references/permissions tested; no real personal data seeded. Policy forms clearly indicate draft-only lifecycle. UI/backend coverage limitations tracked per owner, not hidden under a completion percentage.
+
+Implemented: 25 new typed owner masters, company profile, empty-branch closure/reopening, custom roles/assignments, editable menu hierarchy, and completed Service Catalog example/price UI checks. Migration: `20261013024216_BusinessMasterDataAndPermissions` (additive Up migration). Policy records remain draft-only. Production remains unapproved.
+
+| Owner | New forms / stored records |
+| --- | --- |
+| CRM | Vehicle brands, vehicle models, customer contacts with purpose/valid dates |
+| Inventory | Units, items/parts, per-item unit conversions, branch warehouses, branch storage bins |
+| Purchasing | Suppliers, payment terms |
+| HR | Departments, positions, skills, calendars, calendar days, overnight-capable shifts, leave types, proposed OT and compensation rules |
+| Billing / Loyalty | Payment channels, proposed member tiers |
+| Accounting | Proposed periods and debit/credit event mappings |
+| CMS | Content drafts and promotion drafts with safe text preview |
+
+Employee directory is delivered locally in `Modules/Hr/Employees.cs` and the frontend owner form. It captures company-unique employee code, display name, optional account/department/position/primary-branch/supervisor references, start date, employment category, phone and email. Account linkage does not grant permissions; personal values are redacted from ordinary audit; hierarchy cycles are rejected. Employee periods, assignment history, salary, payroll, attendance and offboarding effects are intentionally outside this slice. Migration `20261014032647_HrEmployeeDirectory` was reviewed and applied locally after backup. Full Verify passed 4 unit + 29 integration tests; TH/EN create/edit/archive and reference-picker UI checks passed at 360/768/1440 widths. See the 2026-10-14 completion entry in PROGRESS.md. Archiving is a directory operation, not offboarding or account revocation.
+
+Every owner has scoped search/pagination, create/update, version conflict detection, company-unique immutable code (branch-unique where applicable), audit and soft archive. Active references must belong to the same company and, for bins/warehouses, branch. Referenced active masters cannot be archived. Unit precision, item base-unit/tracking/precision, conversion identity and calendar bounds are fixed after creation; create a new record for changes. Archive is not physical deletion. Customer and Service retain their existing active/enabled lifecycle and now block disabling when referenced by active contact/promotion drafts.
+
+Role permissions use a fixed server-owned operation registry. Custom roles add grants to the existing Viewer/Editor baseline for the selected branch; there is no deny override. Company administrators manage roles and remain recovery administrators. Write/archive grants require read. Customer/Service use read/write only; their disable actions are edits. Assignments require current membership, an active role and the user's current version. Role changes and assignments revoke affected sessions. Removing branch membership removes its custom assignments. Role definitions are disabled, not deleted (maximum 100/company).
+
+Menus support Thai/English names, groups, parent selection, order, enabled state, fixed route/icon/permission selections and soft deletion. Parent cycles and deleting parents with children are rejected. Effective navigation respects enabled ancestors and both route permission and the extra menu permission. Hiding a menu never grants or removes API authority. Overview, Settings and authorized menu administration remain recovery links. Initialization is one-time; deleting all menus does not silently restore them. Maximum 500 definitions/company including deleted history.
+
+Sample fixtures: `docs/examples/local-owner-masters.json` (30 records: 25 owner types, second unit, customer, service and two accounts) plus four `local-services.json` entries. All fictional; no legal rates or actual approvers are implied. A sample parts-maintainer role is present. QA-only records are archived/disabled; the QA branch is closed and QA user disabled. No credentials are stored in source/evidence.
+
+Verification: full database gate passed 27 tests (4 unit + 23 integration), no skips; zero build warnings/errors. Browser checks edited/saved all 25 new owner types, opened reference dialogs, created an item using a searched unit, checked in-use rejection and dependency-order archive, role creation/disable/assignment, menu group/link navigation/delete, empty-branch create/close, escaped CMS preview, append-only service price creation, TH/EN, and 360/768/1440 layouts. Reference picker was verified with 22 matches (20 + 2), selecting the final row; temporary records archived. Final evidence and bundle identifiers are recorded in `PROGRESS.md`.
+
+Remaining business scope: this is a Master Data foundation, not completion of all prompt rules. No approved policy publication/resolver/simulation, actual accounting posting/period closure, tax calculation, stock movement/reservation/counting, purchasing/AP, Payroll/attendance, loyalty ledger, POS promotion redemption/quota/refund engine, public CMS publication/media upload/scheduling, customer merge/privacy workflow, vehicle ownership, or document-aware branch closure is implemented. Promotion drafts are scoped to one selected branch and one channel; cross-branch campaigns and published immutable promotion versions remain future work. Service unit choices remain VISIT/HOUR/JOB. Actual financial formulas and approvers remain Pending. Recovery/production deployment gates and EF/Pomelo support review remain open.
+
+User guide: [คู่มือ Master Data ภาษาไทย](MASTER-DATA-USER-GUIDE-TH.md), updated 2026-10-13. Covers current screens, setup order, role/menu administration, examples, archive limitations and draft-only behavior.
+
+## Vehicle intake addition — 2026-10-13
+Two further company-owned masters: vehicleTypes and energyTypes, with reference-safe archive guards. Vehicle models referenced by registered vehicles cannot be archived. Registered vehicles and branch-scoped intake are actual operational records separate from draft financial policies. See VEHICLE-INTAKE-USER-GUIDE-TH.md. New role matrix includes workorders.receive.
+
+## Master Data prompt follow-up — 2026-10-15
+
+Actual request: complete outstanding Master Data steps according to the prompts. Mode IMPLEMENT; owners remain the existing modules. Read SDLC README, Shared Core, Admin Master Data model/rules, Back-office Policy Configuration and affected owner code. Existing typed catalog and employee directory are already delivered; this pass closes independent identity/archive UI gaps, not roadmap transaction engines.
+
+Changed surfaces: DraftEndpoints, all original five master form registrations, archive click caller, MasterExpansionTests, API/user-guide/implementation/coverage/progress documents. No schema, dependency, fixture data or financial values changed. Codes now default to immutable; old code-renaming clients must adapt. Archive preview uses the existing owner validators and permissions, exposes only a generic blocker reason, and never substitutes for transactional DELETE revalidation. No hard deletion/reactivation introduced.
+
+Traceability: MASTER-007 / AC05 (original account/policy identity), MASTER-015 / AC09 (authorized preflight, no dependent-detail leak, failed queries do not yield success), MASTER-016 / AC10 (existing mutation guard rechecks a dependency created after a successful preview), MASTER-021 / AC14 (archive permission, scoped 404), MASTER-004 (expected versions). Preview is not a full dependency-count/impact planner and does not claim awareness of unimplemented transaction or import references.
+
+Outstanding policy workflow: CONFIG-003..018 still requires selected supported strategies/rounding/effective-event semantics and POLICY-17 governing authority/bootstrap/quorum/self-approval decisions plus actual owner consumers. No valid evidence currently authorizes activation, policy resolution or financial calculations. No generic simulator or fabricated approver has been substituted. Runtime consumers and immutable transaction policy snapshots remain open; draft CRUD and this preflight do not complete them.
+
+Verification results and delivery status are recorded in PROGRESS.md. No production release authorization, migration or main-data mutation in this pass.

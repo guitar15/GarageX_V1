@@ -1,0 +1,18 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const {stripTypeScriptTypes} = require('node:module');
+const source = fs.readFileSync('frontend/garagex-web/src/main.ts', 'utf8');
+const field = source.slice(source.indexOf('function field('), source.indexOf('/** Render a localized select'));
+const context = vm.createContext({ edit: null, esc: x => String(x ?? '').replaceAll('<', '&lt;'), t: x => x });
+vm.runInContext(stripTypeScriptTypes(field), context);
+const create = context.field('code', 'USER-CHOSEN');
+assert.match(create, /type="hidden" name="code" value=""/);
+assert.match(create, /automaticCodeHelp/);
+assert.doesNotMatch(create, /USER-CHOSEN/);
+context.edit = { id: 'existing' };
+const update = context.field('code', 'CUS-000001');
+assert.match(update, /<output>CUS-000001<\/output>/);
+assert.doesNotMatch(update, /type="text"/);
+assert.match(context.field('name', 'Sample'), /type="text".*required/);
+console.log('Automatic code form checks passed');

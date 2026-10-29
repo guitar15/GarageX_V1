@@ -1,0 +1,26 @@
+{
+  "VerifiedAtUtc": "2026-10-09T07:43:24.6171708Z",
+  "Scope": "Local Foundation artifact only",
+  "Files": [
+    {
+      "Path": "global.json",
+      "SHA256": "fdaa63025d710d174682a00443142662004a505043aa9a6757d01ec85b88fd84"
+    },
+    {
+      "Path": "src/GarageX.Api/packages.lock.json",
+      "SHA256": "1e7c7b2169bd3e077dc2193218346e6ef0d3d3d380449c81a34ed49ef53625fa"
+    },
+    {
+      "Path": "frontend/garagex-web/package-lock.json",
+      "SHA256": "4f2c1cb3a66660f625efeee4e9af5c3b803f47414a8c15ce52d4f0c10c61331e"
+    },
+    {
+      "Path": ".local/publish/GarageX.Api.dll",
+      "SHA256": "5caff953be975e631ada2878df958a59f5a26a9d624f6e624fe0ecf12f13a5fa"
+    },
+    {
+      "Path": ".local/publish/wwwroot/index.html",
+      "SHA256": "168cc3b1915c3545031329369fc06b5eb4292991ec8d03f5622a40a11409e9e0"
+    }
+  ]
+}

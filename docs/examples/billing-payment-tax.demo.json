@@ -1,0 +1,48 @@
+{
+  "purpose":"Illustrative fixtures only; not invoices, payment instructions, accounting postings or legal tax guidance",
+  "status":"DemoDraft",
+  "productionApproved":false,
+  "scope":{"companyCode":"COMPANY-DEMO","branchCode":"BRANCH-DEMO","customerCode":"CUSTOMER-DEMO","currency":"THB"},
+  "policy":{
+    "taxRuleCode":"TEST-TAX-10-PERCENT",
+    "taxRatePercent":"10",
+    "taxRateIsArbitraryTestValue":true,
+    "taxBasis":"Exclusive",
+    "moneyDecimalPlaces":2,
+    "rounding":"AwayFromZero",
+    "billAuthor":"BILLER-DEMO",
+    "creditNoteApprover":"FINANCE-APPROVER-DEMO",
+    "refundRequester":"CASHIER-DEMO",
+    "refundApprover":"FINANCE-APPROVER-DEMO",
+    "selfApprovalAllowed":false,
+    "refundRequiresVerifiedOriginalReceiptAndUnallocatedBalance":true,
+    "unknownRefundKeepsAmountReserved":true,
+    "creditNoteAutomaticallyRefundsCash":false
+  },
+  "invoice":{
+    "id":"BILL-DEMO-001","sourceWorkOrder":"WO-DEMO-001","sourceApprovedRevision":1,
+    "customerNameSnapshot":"ลูกค้าทดสอบ ไม่มีตัวตนจริง",
+    "netAmount":"1000.00","taxAmount":"100.00","grossAmount":"1100.00",
+    "taxDocument":{"id":"TAX-DEMO-001","type":"IllustrativeTaxInvoice","ruleSnapshot":"TEST-TAX-10-PERCENT","legalDocumentIssued":false}
+  },
+  "steps":[
+    {"id":"PAY-DEMO-001","type":"Receive","receiptId":"RECEIPT-DEMO-001","amount":"400.00","expectedDue":"1100.00","expectedUnallocated":"400.00","expectedRefundReserved":"0.00"},
+    {"id":"ALLOC-DEMO-001","type":"Allocate","receiptId":"RECEIPT-DEMO-001","amount":"400.00","expectedDue":"700.00","expectedUnallocated":"0.00","expectedRefundReserved":"0.00"},
+    {"id":"PAY-DEMO-002","type":"Receive","receiptId":"RECEIPT-DEMO-002","amount":"300.00","expectedDue":"700.00","expectedUnallocated":"300.00","expectedRefundReserved":"0.00"},
+    {"id":"ALLOC-DEMO-002","type":"Allocate","receiptId":"RECEIPT-DEMO-002","amount":"300.00","expectedDue":"400.00","expectedUnallocated":"0.00","expectedRefundReserved":"0.00"},
+    {"id":"CN-DEMO-001","type":"CreditNote","originalBillId":"BILL-DEMO-001","originalTaxDocumentId":"TAX-DEMO-001","netAmount":"200.00","taxAmount":"20.00","amount":"220.00","reason":"ลดรายการบริการในสถานการณ์สมมติ","legalDocumentIssued":false,"expectedDue":"180.00","expectedUnallocated":"0.00","expectedRefundReserved":"0.00"},
+    {"id":"PAY-DEMO-003","type":"Receive","receiptId":"RECEIPT-DEMO-003","amount":"300.00","expectedDue":"180.00","expectedUnallocated":"300.00","expectedRefundReserved":"0.00"},
+    {"id":"ALLOC-DEMO-003","type":"Allocate","receiptId":"RECEIPT-DEMO-003","amount":"180.00","expectedDue":"0.00","expectedUnallocated":"120.00","expectedRefundReserved":"0.00"},
+    {"id":"REFUND-REQUEST-DEMO-001","type":"ReserveRefund","receiptId":"RECEIPT-DEMO-003","amount":"120.00","reason":"คืนเงินรับเกินที่ยังไม่ได้จัดสรร","expectedDue":"0.00","expectedUnallocated":"120.00","expectedRefundReserved":"120.00"},
+    {"id":"REFUND-RESULT-DEMO-001","type":"ConfirmRefund","requestId":"REFUND-REQUEST-DEMO-001","receiptId":"RECEIPT-DEMO-003","amount":"120.00","simulatedSettlement":"Succeeded","expectedDue":"0.00","expectedUnallocated":"0.00","expectedRefundReserved":"0.00"}
+  ],
+  "expectedTotals":{"adjustedNet":"800.00","adjustedTax":"80.00","adjustedGross":"880.00","received":"1000.00","allocated":"880.00","refunded":"120.00","netCashReceived":"880.00"},
+  "implementationAcceptanceStillRequired":[
+    "Atomic allocation ceilings across bills, receipts, company, branch, payer and currency",
+    "Reject duplicate/out-of-order payment events without repeating financial effects",
+    "Refund pending allocations prevent concurrent over-refund; Unknown is not success",
+    "Credit note after over-allocation requires explicit authorized allocation adjustment",
+    "Preserve original tax classification, effective rule and party snapshots",
+    "Validate actual tax registration, document eligibility, numbering and recognition rules before legal issuance"
+  ]
+}

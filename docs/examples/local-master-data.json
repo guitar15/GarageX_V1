@@ -1,0 +1,14 @@
+[
+  { "path": "/api/accounting/accounts", "data": { "code": "DEMO-CASH", "name": "[ตัวอย่าง] เงินสด", "version": 0, "accountType": "Asset" } },
+  { "path": "/api/accounting/accounts", "data": { "code": "DEMO-PAYABLE", "name": "[ตัวอย่าง] เจ้าหนี้การค้า", "version": 0, "accountType": "Liability" } },
+  { "path": "/api/accounting/accounts", "data": { "code": "DEMO-CAPITAL", "name": "[ตัวอย่าง] ทุนเจ้าของ", "version": 0, "accountType": "Equity" } },
+  { "path": "/api/accounting/accounts", "data": { "code": "DEMO-SERVICE", "name": "[ตัวอย่าง] รายได้ค่าบริการซ่อม", "version": 0, "accountType": "Revenue" } },
+  { "path": "/api/accounting/accounts", "data": { "code": "DEMO-SUPPLIES", "name": "[ตัวอย่าง] ค่าใช้จ่ายวัสดุสิ้นเปลือง", "version": 0, "accountType": "Expense" } },
+  { "path": "/api/tax/policies", "data": { "code": "DEMO-TAX-5", "name": "[ตัวอย่าง] ภาษีจำลอง 5%", "version": 0, "rate": "5", "reference": "ข้อมูลสมมติสำหรับลองหน้าจอเท่านั้น ไม่ใช่อัตราภาษีที่รับรองหรือใช้ออกเอกสารจริง" } },
+  { "path": "/api/tax/policies", "data": { "code": "DEMO-TAX-0", "name": "[ตัวอย่าง] ภาษีจำลอง 0%", "version": 0, "rate": "0", "reference": "ข้อมูลสมมติสำหรับลองหน้าจอเท่านั้น ไม่ถือเป็นการยกเว้นภาษีหรือกฎสำรอง" } },
+  { "path": "/api/pricing/discount-policies", "data": { "code": "DEMO-DISC-100", "name": "[ตัวอย่าง] ส่วนลด 100 บาท", "version": 0, "discountType": "Amount", "value": "100", "currency": "THB" } },
+  { "path": "/api/pricing/discount-policies", "data": { "code": "DEMO-DISC-10", "name": "[ตัวอย่าง] ส่วนลด 10%", "version": 0, "discountType": "Percent", "value": "10", "currency": "THB" } },
+  { "path": "/api/pricing/discount-policies", "data": { "code": "DEMO-SPECIAL-499", "name": "[ตัวอย่าง] ราคาพิเศษ 499 บาท", "version": 0, "discountType": "SpecialPrice", "value": "499", "currency": "THB" } },
+  { "path": "/api/billing/credit-policies", "data": { "code": "DEMO-CREDIT-15", "name": "[ตัวอย่าง] เครดิต 15 วัน วงเงิน 10000 บาท", "version": 0, "limitAmount": "10000", "termDays": 15, "currency": "THB" } },
+  { "path": "/api/billing/credit-policies", "data": { "code": "DEMO-CREDIT-30", "name": "[ตัวอย่าง] เครดิต 30 วัน วงเงิน 30000 บาท", "version": 0, "limitAmount": "30000", "termDays": 30, "currency": "THB" } }
+]

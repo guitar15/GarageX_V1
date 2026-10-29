@@ -1,0 +1,71 @@
+{
+  "purpose": "Development and test example only; not runtime configuration",
+  "status": "DemoDraft",
+  "productionApproved": false,
+  "policyCode": "INV-DEMO-001",
+  "revision": 1,
+  "scope": {
+    "companyCode": "COMPANY-DEMO",
+    "branchCode": "BRANCH-DEMO",
+    "warehouseCodes": ["WH-DEMO-A", "WH-DEMO-B"]
+  },
+  "valuation": {
+    "method": "MovingWeightedAverage",
+    "pool": ["CompanyId", "WarehouseId", "ItemId"],
+    "currency": "THB",
+    "unitCostDecimalPlaces": 4,
+    "totalValueDecimalPlaces": 2,
+    "rounding": "AwayFromZero",
+    "effectiveFrom": "2026-10-18T00:00:00+07:00",
+    "effectiveTo": null,
+    "quantityUnit": "ItemBaseUnit",
+    "negativeStockAllowed": false,
+    "receiptValueBasis": "Accepted purchase value after purchase discounts; test receipts exclude tax, freight and other landed costs",
+    "averageBasis": "Pool carrying value divided by pool on-hand quantity; never recalculate carrying value from a rounded display average",
+    "finalIssueValue": "When issuing the entire remaining pool quantity, consume its entire remaining carrying value",
+    "returnValueBasis": "Original issue allocated cost; cumulative returned value cannot exceed the original eligible issue value",
+    "transferValueBasis": "Carry source issue value through in-transit and add received value to the destination pool"
+  },
+  "approvals": {
+    "identitiesAreFictional": true,
+    "requester": "STORE-DEMO",
+    "policyAuthor": "COST-AUTHOR-DEMO",
+    "policyApprover": "COST-APPROVER-DEMO",
+    "issueApprover": "SERVICE-MANAGER-DEMO",
+    "transferApprover": "WAREHOUSE-MANAGER-DEMO",
+    "countAdjustmentApprover": "INVENTORY-CONTROLLER-DEMO",
+    "damageApprover": "INVENTORY-CONTROLLER-DEMO",
+    "selfApprovalAllowed": false,
+    "approvalRequiredForEveryIssueTransferAndAdjustment": true,
+    "missingApproverBehavior": "Block; no administrator fallback"
+  },
+  "reservation": {
+    "trigger": "ApprovedRequisition",
+    "allowPartial": false,
+    "waitingRepairExpiryHours": 24,
+    "startedRepairReviewHours": 24,
+    "autoReleaseStartedRepair": false,
+    "expiredReservationCanIssue": false,
+    "releaseChangesOnHand": false
+  },
+  "stocktake": {
+    "observationChangesStock": false,
+    "varianceBasis": "Counted base quantity minus book base quantity at a documented count cutoff",
+    "adjustmentRequiresApprovalAndReason": true,
+    "movementDuringCount": "Block posting until movements after the cutoff are reconciled",
+    "positiveVarianceWithoutApprovedCost": "Block"
+  },
+  "sampleReceiptCalculation": {
+    "itemCode": "FILTER-DEMO",
+    "baseUnit": "EA",
+    "trackingMode": "None",
+    "quantityScale": 0,
+    "oldQuantity": "10",
+    "oldCarryingValue": "3000.00",
+    "receivedQuantity": "5",
+    "receivedValue": "1800.00",
+    "expectedQuantity": "15",
+    "expectedCarryingValue": "4800.00",
+    "expectedAverageUnitCost": "320.0000"
+  }
+}

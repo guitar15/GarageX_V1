@@ -1,0 +1,53 @@
+{
+  "purpose": "Illustrative Purchasing fixtures only; not application transactions or runtime configuration",
+  "status": "DemoDraft",
+  "productionApproved": false,
+  "scope": {"companyCode":"COMPANY-DEMO","branchCode":"BRANCH-DEMO","warehouseCode":"WH-DEMO-A"},
+  "supplier": {"code":"SUPPLIER-DEMO","name":"ผู้ขายอะไหล่ตัวอย่าง","termCode":"TERM-DEMO-30","dueDays":30},
+  "policy": {
+    "currency":"THB",
+    "inventoryPolicyReference":"inventory-policy.demo.json",
+    "requester":"BUYER-DEMO",
+    "purchaseOrderApprover":"PURCHASING-MANAGER-DEMO",
+    "receiver":"RECEIVER-DEMO",
+    "supplierReturnApprover":"PURCHASING-MANAGER-DEMO",
+    "closeOutstandingApprover":"PURCHASING-MANAGER-DEMO",
+    "selfApprovalAllowed":false,
+    "everyOrderReturnAndShortClosureRequiresApproval":true,
+    "overReceiptAllowed":false,
+    "arrivalReducesOutstanding":false,
+    "acceptedReceiptReducesOutstanding":true,
+    "replacementReturnReopensOutstanding":true,
+    "creditOnlyReturnReopensOutstanding":false,
+    "returnDispatchConfirmsSupplierCreditOrRefund":false,
+    "costAssumption":"Synthetic pre-tax receipt value only; tax, freight and other landed costs are excluded from this arithmetic fixture, not configured as zero in the application"
+  },
+  "item": {"code":"FILTER-DEMO","name":"ไส้กรองตัวอย่าง","purchaseUnit":"EA","baseUnit":"EA","conversionFactor":"1","quantityScale":0,"trackingMode":"None","proposedUnitPrice":"360.00"},
+  "scenarios": [
+    {
+      "purchaseOrder":"PO-DEMO-001","revision":1,"approvedQuantity":"10","expectedDelivery":"2026-10-20",
+      "steps":[
+        {"id":"ARRIVAL-001","type":"ArriveQuarantine","quantity":"6","expectedOutstanding":"10","expectedOwnedUsableStock":"0"},
+        {"id":"GR-001","type":"AcceptReceipt","arrivalId":"ARRIVAL-001","quantity":"6","expectedOutstanding":"4","expectedOwnedUsableStock":"6"},
+        {"id":"ARRIVAL-002","type":"ArriveQuarantine","quantity":"2","expectedOutstanding":"4","expectedOwnedUsableStock":"6"},
+        {"id":"GR-002","type":"AcceptReceipt","arrivalId":"ARRIVAL-002","quantity":"2","expectedOutstanding":"2","expectedOwnedUsableStock":"8"},
+        {"id":"CLOSE-001","type":"CloseOutstanding","quantity":"2","reason":"ผู้ขายส่งส่วนที่เหลือไม่ได้ ตัวอย่างอนุมัติยุติส่วนค้าง","expectedOutstanding":"0","expectedOwnedUsableStock":"8"}
+      ],
+      "expectedOutcome":"ClosedShort; accepted 8 and closed remainder 2, not fully received 10"
+    },
+    {
+      "purchaseOrder":"PO-DEMO-002","revision":1,"approvedQuantity":"10","expectedDelivery":"2026-10-20",
+      "steps":[
+        {"id":"ARRIVAL-101","type":"ArriveQuarantine","quantity":"6","expectedOutstanding":"10","expectedOwnedUsableStock":"0"},
+        {"id":"GR-101","type":"AcceptReceipt","arrivalId":"ARRIVAL-101","quantity":"6","expectedOutstanding":"4","expectedOwnedUsableStock":"6"},
+        {"id":"RETURN-101","type":"DispatchReplacementReturn","receiptId":"GR-101","quantity":"2","reason":"ตัวอย่างคืนเพื่อขอส่งทดแทน","expectedOutstanding":"6","expectedOwnedUsableStock":"4"},
+        {"id":"ARRIVAL-102","type":"ArriveQuarantine","quantity":"2","expectedOutstanding":"6","expectedOwnedUsableStock":"4"},
+        {"id":"GR-102","type":"AcceptReceipt","arrivalId":"ARRIVAL-102","replacementReturnId":"RETURN-101","quantity":"2","expectedOutstanding":"4","expectedOwnedUsableStock":"6"},
+        {"id":"ARRIVAL-103","type":"ArriveQuarantine","quantity":"4","expectedOutstanding":"4","expectedOwnedUsableStock":"6"},
+        {"id":"GR-103","type":"AcceptReceipt","arrivalId":"ARRIVAL-103","quantity":"4","expectedOutstanding":"0","expectedOwnedUsableStock":"10"},
+        {"id":"RETURN-102","type":"DispatchCreditOnlyReturn","receiptId":"GR-103","quantity":"1","reason":"ตัวอย่างคืนโดยไม่ขอทดแทน ยังรอผู้ขายยืนยันเครดิต","expectedOutstanding":"0","expectedOwnedUsableStock":"9"}
+      ],
+      "expectedOutcome":"Receipt obligation fulfilled; supplier credit claim remains pending, usable stock 9 is not PO fulfilled quantity 10"
+    }
+  ]
+}

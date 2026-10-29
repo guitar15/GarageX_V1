@@ -1,0 +1,20 @@
+services:
+  mariadb:
+    image: mariadb:11.4.13@sha256:1292844148b311e4ed4300022a996d39083f415a963e970cf47cad1b3b18e3a6
+    restart: "no"
+    ports:
+      - "127.0.0.1:3307:3306"
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?Set a random local root password}
+      MARIADB_DATABASE: garagex_dev
+      MARIADB_USER: garagex
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:?Set a random local app password}
+    volumes:
+      - mariadb_dev:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  mariadb_dev:

@@ -1,0 +1,23 @@
+{
+  "files": [
+    {
+      "path": ".local/publish/GarageX.Api.dll",
+      "sha256": "76EDFED08E672CEE08B30A630C5F28AF5428236108AE62934AF4BBFEE2C891C6"
+    },
+    {
+      "path": ".local/publish/wwwroot/index.html",
+      "sha256": "D95D2CE2474F40250A70189A2FD32F16EEE500722C74C985C11F6C77581A017E"
+    },
+    {
+      "path": "frontend/garagex-web/package-lock.json",
+      "sha256": "4F2C1CB3A66660F625EFEEE4E9AF5C3B803F47414A8C15CE52D4F0C10C61331E"
+    },
+    {
+      "path": "src/GarageX.Api/packages.lock.json",
+      "sha256": "B9F7824EA08F7899D7F103BCDFD27E8DC8DE6D94A08315F9CC4F223599AE5A01"
+    }
+  ],
+  "tests": 14,
+  "checkpoint": "auth-master-local-2026-10-09",
+  "productionReady": false
+}

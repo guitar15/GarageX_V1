@@ -1,0 +1,426 @@
+[
+  {
+    "key": "customer",
+    "path": "/api/crm/customers",
+    "input": {
+      "code": "DEMO-MD-CUST",
+      "name": "ลูกค้าตัวอย่างข้อมูลหลัก",
+      "customerType": "Individual",
+      "legalName": "",
+      "phone": "",
+      "email": "",
+      "active": true,
+      "version": 0
+    }
+  },
+  {
+    "key": "service",
+    "path": "/api/service/catalog",
+    "input": {
+      "code": "DEMO-MD-SVC",
+      "name": "บริการตัวอย่างข้อมูลหลัก",
+      "description": "ข้อมูลสมมติ ไม่ใช้ขาย",
+      "unitCode": "JOB",
+      "standardHours": "1",
+      "enabled": true,
+      "version": 0,
+      "reason": "Synthetic master example"
+    }
+  },
+  {
+    "key": "debit",
+    "path": "/api/accounting/accounts",
+    "input": {
+      "code": "DEMO-MD-DEBIT",
+      "name": "บัญชีเดบิตตัวอย่าง",
+      "accountType": "Asset",
+      "version": 0
+    }
+  },
+  {
+    "key": "credit",
+    "path": "/api/accounting/accounts",
+    "input": {
+      "code": "DEMO-MD-CREDIT",
+      "name": "บัญชีเครดิตตัวอย่าง",
+      "accountType": "Revenue",
+      "version": 0
+    }
+  },
+  {
+    "key": "brands",
+    "path": "/api/crm/masters/brands",
+    "input": {
+      "code": "DEMO-MD-BRANDS",
+      "name": "ยี่ห้อรถตัวอย่าง",
+      "version": 0
+    },
+    "references": {}
+  },
+  {
+    "key": "vehicleModels",
+    "path": "/api/crm/masters/vehicleModels",
+    "input": {
+      "code": "DEMO-MD-VEHICLEMODELS",
+      "name": "รุ่นรถตัวอย่าง",
+      "version": 0,
+      "brandId": null
+    },
+    "references": {
+      "brandId": "brands"
+    }
+  },
+  {
+    "key": "contacts",
+    "path": "/api/crm/masters/contacts",
+    "input": {
+      "code": "DEMO-MD-CONTACTS",
+      "name": "ผู้ติดต่อตัวอย่าง",
+      "version": 0,
+      "customerId": null,
+      "purpose": "ติดต่อเรื่องงานซ่อมเท่านั้น",
+      "phone": "",
+      "email": "",
+      "validFrom": "2026-01-01",
+      "validTo": "2027-01-01"
+    },
+    "references": {
+      "customerId": "customer"
+    }
+  },
+  {
+    "key": "units",
+    "path": "/api/inventory/masters/units",
+    "input": {
+      "code": "DEMO-MD-UNITS",
+      "name": "หน่วยสินค้าตัวอย่าง",
+      "version": 0,
+      "decimalPlaces": 0
+    },
+    "references": {}
+  },
+  {
+    "key": "packUnit",
+    "path": "/api/inventory/masters/units",
+    "input": {
+      "code": "DEMO-MD-PACK",
+      "name": "แพ็กตัวอย่าง",
+      "decimalPlaces": 0,
+      "version": 0
+    }
+  },
+  {
+    "key": "items",
+    "path": "/api/inventory/masters/items",
+    "input": {
+      "code": "DEMO-MD-ITEMS",
+      "name": "สินค้าและอะไหล่ตัวอย่าง",
+      "version": 0,
+      "baseUnitId": null,
+      "quantityScale": 0,
+      "trackingMode": "None"
+    },
+    "references": {
+      "baseUnitId": "units"
+    }
+  },
+  {
+    "key": "conversions",
+    "path": "/api/inventory/masters/conversions",
+    "input": {
+      "code": "DEMO-MD-CONVERSIONS",
+      "name": "อัตราแปลงหน่วยตัวอย่าง",
+      "version": 0,
+      "itemId": null,
+      "fromUnitId": null,
+      "baseUnitId": null,
+      "factor": "12",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2027-01-01"
+    },
+    "references": {
+      "itemId": "items",
+      "fromUnitId": "packUnit",
+      "baseUnitId": "units"
+    }
+  },
+  {
+    "key": "warehouses",
+    "path": "/api/inventory/masters/warehouses",
+    "input": {
+      "code": "DEMO-MD-WAREHOUSES",
+      "name": "คลังสินค้าตัวอย่าง",
+      "version": 0,
+      "location": "อาคารตัวอย่าง A"
+    },
+    "references": {}
+  },
+  {
+    "key": "bins",
+    "path": "/api/inventory/masters/bins",
+    "input": {
+      "code": "DEMO-MD-BINS",
+      "name": "ตำแหน่งเก็บตัวอย่าง",
+      "version": 0,
+      "warehouseId": null
+    },
+    "references": {
+      "warehouseId": "warehouses"
+    }
+  },
+  {
+    "key": "supplierTerms",
+    "path": "/api/purchasing/masters/supplierTerms",
+    "input": {
+      "code": "DEMO-MD-SUPPLIERTERMS",
+      "name": "เงื่อนไขผู้ขายตัวอย่าง",
+      "version": 0,
+      "dueDays": 30,
+      "currency": "THB",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2027-01-01"
+    },
+    "references": {}
+  },
+  {
+    "key": "suppliers",
+    "path": "/api/purchasing/masters/suppliers",
+    "input": {
+      "code": "DEMO-MD-SUPPLIERS",
+      "name": "ผู้ขายตัวอย่าง",
+      "version": 0,
+      "partyType": "Individual",
+      "contactName": "ผู้ติดต่อตัวอย่าง",
+      "phone": "",
+      "email": "",
+      "address": "ที่อยู่สมมติ",
+      "termId": null
+    },
+    "references": {
+      "termId": "supplierTerms"
+    }
+  },
+  {
+    "key": "departments",
+    "path": "/api/hr/masters/departments",
+    "input": {
+      "code": "DEMO-MD-DEPARTMENTS",
+      "name": "แผนกตัวอย่าง",
+      "version": 0
+    },
+    "references": {}
+  },
+  {
+    "key": "positions",
+    "path": "/api/hr/masters/positions",
+    "input": {
+      "code": "DEMO-MD-POSITIONS",
+      "name": "ตำแหน่งตัวอย่าง",
+      "version": 0,
+      "departmentId": null
+    },
+    "references": {
+      "departmentId": "departments"
+    }
+  },
+  {
+    "key": "skills",
+    "path": "/api/hr/masters/skills",
+    "input": {
+      "code": "DEMO-MD-SKILLS",
+      "name": "ทักษะตัวอย่าง",
+      "version": 0,
+      "description": "ข้อมูลตัวอย่างสำหรับทดสอบ"
+    },
+    "references": {}
+  },
+  {
+    "key": "calendars",
+    "path": "/api/hr/masters/calendars",
+    "input": {
+      "code": "DEMO-MD-CALENDARS",
+      "name": "ปฏิทินตัวอย่าง",
+      "version": 0,
+      "timeZone": "Asia/Bangkok",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2027-01-01"
+    },
+    "references": {}
+  },
+  {
+    "key": "calendarDays",
+    "path": "/api/hr/masters/calendarDays",
+    "input": {
+      "code": "DEMO-MD-CALENDARDAYS",
+      "name": "วันทำงานและวันหยุดตัวอย่าง",
+      "version": 0,
+      "calendarId": null,
+      "day": "2026-10-13",
+      "dayKind": "Working",
+      "reason": "วันตัวอย่าง"
+    },
+    "references": {
+      "calendarId": "calendars"
+    }
+  },
+  {
+    "key": "shifts",
+    "path": "/api/hr/masters/shifts",
+    "input": {
+      "code": "DEMO-MD-SHIFTS",
+      "name": "กะทำงานตัวอย่าง",
+      "version": 0,
+      "calendarId": null,
+      "startTime": "08:00",
+      "endTime": "17:00",
+      "breakMinutes": 60
+    },
+    "references": {
+      "calendarId": "calendars"
+    }
+  },
+  {
+    "key": "leaveTypes",
+    "path": "/api/hr/masters/leaveTypes",
+    "input": {
+      "code": "DEMO-MD-LEAVETYPES",
+      "name": "ประเภทลาตัวอย่าง",
+      "version": 0,
+      "unit": "Day",
+      "entitlement": "6",
+      "payTreatment": "Paid",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2027-01-01"
+    },
+    "references": {}
+  },
+  {
+    "key": "otRules",
+    "path": "/api/hr/masters/otRules",
+    "input": {
+      "code": "DEMO-MD-OTRULES",
+      "name": "กฎ OT แบบร่างตัวอย่าง",
+      "version": 0,
+      "basis": "HourlyRate",
+      "multiplier": "1.5",
+      "roundingMinutes": 0,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2027-01-01"
+    },
+    "references": {}
+  },
+  {
+    "key": "compensationRules",
+    "path": "/api/hr/masters/compensationRules",
+    "input": {
+      "code": "DEMO-MD-COMPENSATIONRULES",
+      "name": "ค่าตอบแทนแบบร่างตัวอย่าง",
+      "version": 0,
+      "kind": "Earning",
+      "calculation": "FixedAmount",
+      "rate": "100",
+      "currency": "THB",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2027-01-01"
+    },
+    "references": {}
+  },
+  {
+    "key": "paymentChannels",
+    "path": "/api/billing/masters/paymentChannels",
+    "input": {
+      "code": "DEMO-MD-PAYMENTCHANNELS",
+      "name": "ช่องทางรับชำระตัวอย่าง",
+      "version": 0,
+      "channelType": "Cash",
+      "verification": "ManualReview",
+      "providerReference": ""
+    },
+    "references": {}
+  },
+  {
+    "key": "tiers",
+    "path": "/api/loyalty/masters/tiers",
+    "input": {
+      "code": "DEMO-MD-TIERS",
+      "name": "ระดับสมาชิกตัวอย่าง",
+      "version": 0,
+      "qualification": "Spend",
+      "threshold": "1000",
+      "windowDays": 365,
+      "benefits": "ข้อเสนอสิทธิประโยชน์ ยังไม่เปิดให้รับสิทธิ์",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2027-01-01"
+    },
+    "references": {}
+  },
+  {
+    "key": "periods",
+    "path": "/api/accounting/masters/periods",
+    "input": {
+      "code": "DEMO-MD-PERIODS",
+      "name": "งวดบัญชีแบบร่างตัวอย่าง",
+      "version": 0,
+      "startDate": "2026-10-01",
+      "endDate": "2026-10-31"
+    },
+    "references": {}
+  },
+  {
+    "key": "accountMappings",
+    "path": "/api/accounting/masters/accountMappings",
+    "input": {
+      "code": "DEMO-MD-ACCOUNTMAPPINGS",
+      "name": "การจับคู่บัญชีแบบร่างตัวอย่าง",
+      "version": 0,
+      "sourceEvent": "ServiceSale",
+      "debitAccountId": null,
+      "creditAccountId": null,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2027-01-01"
+    },
+    "references": {
+      "debitAccountId": "debit",
+      "creditAccountId": "credit"
+    }
+  },
+  {
+    "key": "content",
+    "path": "/api/cms/masters/content",
+    "input": {
+      "code": "DEMO-MD-CONTENT",
+      "name": "เนื้อหาตัวอย่าง",
+      "version": 0,
+      "contentKind": "Shop",
+      "body": "ตัวอย่างเนื้อหา GarageX สำหรับทดสอบ ยังไม่เผยแพร่",
+      "imageUrl": "",
+      "linkUrl": "",
+      "displayOrder": 1,
+      "channel": "Website"
+    },
+    "references": {}
+  },
+  {
+    "key": "promotions",
+    "path": "/api/cms/masters/promotions",
+    "input": {
+      "code": "DEMO-MD-PROMOTIONS",
+      "name": "โปรโมชันแบบร่างตัวอย่าง",
+      "version": 0,
+      "promotionType": "Publicity",
+      "value": "0",
+      "minimumSpend": "0",
+      "discountCap": "0",
+      "totalQuota": 0,
+      "memberQuota": 0,
+      "channel": "Website",
+      "eligibleKind": "Bill",
+      "itemId": null,
+      "serviceId": null,
+      "effectiveFrom": "2026-10-01T00:00:00Z",
+      "effectiveTo": "2026-11-01T00:00:00Z",
+      "body": "ตัวอย่างเนื้อหา GarageX สำหรับทดสอบ ยังไม่เผยแพร่"
+    },
+    "references": {}
+  }
+]
